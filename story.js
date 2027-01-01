@@ -1,5 +1,40 @@
+const TagLetters=(()=>{
+  const isTag=code=>/^#[a-f0-9]{32}$/.test(code);
+  function key(code){
+    if(!isTag(code))throw Error('Invalid link');
+    const bytes=Uint8Array.from(code.slice(1).match(/../g),x=>parseInt(x,16));
+    return crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt']);
+  }
+  const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+  const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+  async function seal(code,value){
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(code),new TextEncoder().encode(value));
+    return [b64(iv),b64(data)];
+  }
+  async function read(code,entries){
+    if(!Array.isArray(entries)||entries.length>10)throw Error('Bad file');
+    const k=await key(code);
+    for(const [nonce,box] of entries){
+      try{
+        const result=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(nonce)},k,bytes(box));
+        return new TextDecoder().decode(result);
+      }catch{}
+    }
+    return null;
+  }
+  async function resolve(code){
+    if(!isTag(code))return code;
+    try{
+      const response=await fetch('tags.json',{cache:'no-store',referrerPolicy:'no-referrer'});
+      if(!response.ok)throw Error('Pending');
+      return await read(code,await response.json())||'#en';
+    }catch{return '#en'}
+  }
+  return {resolve,read,seal,isTag};
+})();
 'use strict';
-(()=>{
+(async()=>{
 const el=id=>document.getElementById(id);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const score=el('score');
@@ -9,7 +44,7 @@ const labels={
   zh:['观看短片','返回贺信','一封信的旅程','短片暂时无法播放，请检查网络后重试。','重试']
 };
 const stages=['cover','journey','celebrate','letter'];
-let data=Letters.parse(location.hash), lang=data.lang;
+let data=Letters.parse(await TagLetters.resolve(location.hash)), lang=data.lang;
 let playing=false, muted=false, pausedAt=0, startedAt=null, frame=0, wishIndex=0, fadeWish;
 let current='cover';
 // Start decoding while the envelope is still on screen. Hold the cover briefly
@@ -220,6 +255,10 @@ document.addEventListener('visibilitychange',()=>{
    if(resumeAudio&&!muted)music();pausedAt=0;resumeAudio=false;
  }
 });
-window.addEventListener('hashchange',()=>{data=Letters.parse(location.hash);language(data.lang);reset()});
+window.addEventListener('hashchange',async()=>{
+ const code=location.hash, result=await TagLetters.resolve(code);
+ if(code!==location.hash)return;
+ data=Letters.parse(result);language(data.lang);reset();
+});
 language(lang);show('cover');
 })();
