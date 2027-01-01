@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fdf8ef">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>A New Year wish from Ivan · 2027</title>
+<link rel="icon" href="icon.svg">
+<link rel="preload" as="image" href="art/jump.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="type/Script.woff2">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="cinema.css">
+<script defer src="letters.js"></script>
+<script defer src="film.js?v=9"></script>
+<script defer src="effects.js"></script>
+<script defer src="cast.js"></script>
+<script defer src="story.js?v=8"></script>
+</head>
+<body data-scene="cover">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="bloom" fill="currentColor">
+<path id="petal" d="M0 -2C-1 -5 -7 -6 -4 -11Q-3 -13 0 -12Q5 -13 5 -9C5 -6 2 -4 0 -2"/>
+<use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="1.65"/>
+</g>
+<symbol id="divider" viewBox="0 0 90 28"><path d="M2 14H69" stroke="currentColor" stroke-width=".9"/><path d="M6 11L10 14 6 17 2 14Z"/><use href="#bloom" transform="translate(79 14) scale(.69)"/></symbol>
+<path id="postline" d="M66 36 C89 14 104 54 132 30"/>
+</defs>
+</svg>
+<header>
+<svg class="mark" viewBox="0 0 137 84" aria-label="1 January 2027" role="img">
+<g transform="rotate(-13 42 42)">
+<g fill="none" stroke="currentColor"><circle cx="42" cy="42" r="36" stroke-width="1.8"/><circle cx="42" cy="42" r="32.8" stroke-width=".9"/><circle cx="42" cy="42" r="17.5" stroke-width=".8" stroke-dasharray="1 1.6"/></g>
+<use href="#bloom" x="42" y="42"/><path id="topText" fill="none" d="M17.5 42a24.5 24.5 0 0 1 49 0"/>
+<path id="bottomText" fill="none" d="M14 42a28 28 0 0 0 56 0"/>
+<g fill="currentColor" text-anchor="middle" font-family="Garamond,serif" font-size="11.5" font-weight="500" letter-spacing="1.4"><text><textPath href="#topText" startOffset="50%">01 JAN</textPath></text><text><textPath href="#bottomText" startOffset="50%">2027</textPath></text></g>
+<g fill="currentColor"><circle cx="17" cy="42" r="1.7"/><circle cx="67" cy="42" r="1.7"/></g>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="1.55" transform="rotate(-8 89 42)"><use href="#postline"/><use href="#postline" y="7"/><use href="#postline" y="14"/><use href="#postline" y="21"/></g>
+</svg>
+<div class="tools">
+<button id="sound" class="sound" aria-pressed="true" aria-label="Mute sound">
+<svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 20.3V7.6l12-2.8v13M10.4 11l12-2.8"/><g fill="currentColor" stroke="none"><ellipse cx="7.5" cy="20.7" rx="3.8" ry="2.85" transform="rotate(-24 7.5 20.7)"/><ellipse cx="19.5" cy="18.2" rx="3.8" ry="2.85" transform="rotate(-24 19.5 18.2)"/></g><path class="slash" d="M4 3l21 22"/></svg>
+</button>
+</div>
+</header>
+<div id="sheets" hidden aria-hidden="true">
+<img id="jump" src="art/jump.webp" fetchpriority="high" alt="">
+<img id="run" src="art/run.webp" alt="">
+<img id="gallop" src="art/gallop.webp" alt="">
+<img id="sit" src="art/farewell.webp" alt="">
+</div>
+<main>
+<div id="sky" aria-hidden="true"></div>
+<section id="cover" class="scene">
+<div class="botanical"></div>
+<div class="pushIn"><div class="coverArt illustration">
+<div class="peonies"></div>
+<canvas id="greeting" aria-hidden="true"></canvas>
+<button id="drum" class="drum" aria-label="Shake the rattle drum"></button>
+</div></div>
+<div class="invitation">
+<div class="year"><svg><use href="#divider"/></svg><span>2027</span><svg><use href="#divider"/></svg></div>
+<h1><span id="happy">Happy</span> <span id="new">New Year</span></h1>
+<p id="from">A little wish from Ivan</p>
+<button id="open" class="primary"><svg width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5.8" rx="2" width="24" height="16.4"/><path d="m3 7 10 8q1 1 2 0l10-8m0 14-8-7m-14 7 8-7"/><circle cx="14" cy="14.7" r="2.45" fill="#f9d492" stroke="none"/></svg><span>Open your letter</span></button>
+</div>
+</section>
+<section id="journey" class="scene" inert aria-hidden="true">
+<div class="plum"></div><div class="crossing illustration"><div class="panorama"><img id="landscape" src="art/river.webp" alt=""><canvas id="runners" aria-hidden="true"></canvas></div></div>
+<div class="verse"><p id="line1"></p><p id="line2"></p></div>
+</section>
+<section id="celebrate" class="scene" inert aria-hidden="true">
+<div class="salute"><div class="digits"><span>2<i aria-hidden="true"></i></span><span>0<i aria-hidden="true"></i></span><span>2<i aria-hidden="true"></i></span><span>7<i aria-hidden="true"></i></span></div><p id="cheer"></p></div>
+</section>
+<section id="letter" class="scene" inert aria-hidden="true">
+<div class="closingArt illustration"><div class="stationery"></div><canvas id="farewell" aria-hidden="true"></canvas>
+<button id="lamb" aria-label="Another wish"></button>
+</div>
+<div class="note"><article tabindex="-1">
+<div class="date" id="date"></div>
+<h2 id="dear"></h2>
+<div id="message"></div>
+<div class="signature"><span id="closing"></span><span id="signature"></span></div>
+</article><span id="more" class="scrollCue" hidden></span>
+<div class="letterActions">
+<button id="replay" class="quiet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span>Replay</span></button>
+<button type="button" id="watch" aria-haspopup="dialog" aria-controls="cinema" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9.6 7.2 17 12l-7.4 4.8Z" fill="currentColor"/></svg>
+<span id="watchLabel">Watch the film</span><span class="length">1:27</span>
+</button>
+</div>
+</div>
+<div id="wish" role="status"></div>
+</section>
+</main>
+<dialog id="cinema" aria-labelledby="movieTitle">
+<div class="screen">
+<div class="cinemaBar">
+<button id="return" autofocus><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M10 5 3 12l7 7M3 12h18"/></svg><span>Back to letter</span></button>
+<span id="movieTitle">The letter’s journey</span>
+</div>
+<div class="reel">
+<video id="movie" playsinline controls preload="none" aria-labelledby="movieTitle"></video>
+<div id="problem" hidden role="alert"><p></p><button id="retry">Retry</button></div>
+</div>
+</div>
+</dialog>
+<canvas id="air" aria-hidden="true"></canvas>
+<p id="announcement" class="sr" aria-live="polite"></p>
+<noscript><p class="notice">Happy New Year! Please enable JavaScript to open your letter. 新年快乐！请开启 JavaScript 阅读贺信。</p></noscript>
+<audio preload="auto" id="score" src="celebration.m4a?v=9"></audio>
+</body>
+</html>

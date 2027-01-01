@@ -1,0 +1,64 @@
+.illustration canvas,.stationery,.peonies,.panorama,.panorama img{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.illustration canvas{user-select:none}
+#cover .peonies{background:url(art/dance.webp) center/100% 100% no-repeat;mask-image:linear-gradient(transparent 60.6%,black 66%);mix-blend-mode:multiply}
+#cover .botanical,.botanical{mask-image:radial-gradient(ellipse 42% 9% at 73% 71%,black 28%,transparent 100%)}
+.illustration .drum{transition:none;transform:translate(-50%,-50%);top:15%;left:55%;width:18%}
+.stationery{background:url(art/wave.webp) center/100% 100% no-repeat;mask-image:linear-gradient(black 54%,transparent 59%),radial-gradient(ellipse 19% 11% at 100% 59%,black,transparent),radial-gradient(ellipse 15% 14% at left 55%,black,transparent)}
+#lamb{left:49%;top:68%;width:44%;height:24%}
+.crossing{width:min(63vw,78dvh);bottom:0;aspect-ratio:9/16;overflow:hidden}
+.panorama{will-change:transform;transform-origin:50% 63%}
+#journey.moving .panorama{animation:camera 10.7s linear both}
+@keyframes camera{
+ 0%{transform:translate3d(16%,1.5%,0) scale(1.32)}
+ 54%{transform:translate3d(0,0,0) scale(1.12)}
+ 100%{transform:translate3d(-15%,1%,0) scale(1.31)}
+}
+@media(max-aspect-ratio:1/1){
+ .crossing{aspect-ratio:auto;inset:0;width:100%;height:100%}
+ .panorama{height:max(100%,150vw);width:max(100%,53dvh);inset:auto auto auto auto;left:calc((100% - max(100%,53dvh))/2);top:calc((100% - max(100%,150vw))*.45)}
+ #journey.moving .panorama{animation-name:cameraSmall}
+ @keyframes cameraSmall{
+   0%{transform:translate3d(7%,1.2%,0) scale(1.16)}
+   52%{transform:translate3d(0,0%,0) scale(1.03)}
+   100%{transform:translate3d(-8%,.5%,0) scale(1.18)}
+ }
+ .verse{top:23%;text-shadow:0 0 8px #fff9ed,0 0 9px #fff9ed,0 0 14px #fff9ed}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:63/100){.verse{top:20%}}
+@media(prefers-reduced-motion:reduce){#journey .panorama{animation:none!important}}
+@media(max-aspect-ratio:1/1){
+ .closingArt{width:min(96vw,48dvh);bottom:-1.2dvh}
+ #wish{bottom:31%}
+}
+body.waiting #open svg{animation:mail .75s ease-in-out infinite alternate}
+@keyframes mail{to{transform:translateY(-4px) rotate(-10deg)}}
+body.suspended *{animation-play-state:paused!important}
+
+/* Focus on the envelope must not pan the clipped scene to the button. */
+.scene,main,.crossing{overflow:clip}
+#journey.moving .plum{mask-image:radial-gradient(ellipse 63% 30% at left top,black 51%,transparent 100%),linear-gradient(transparent,black 9%);mask-composite:intersect}
+/* The sky sits behind the bridge, so the landscape can travel out of frame. */
+#sky{position:absolute;inset:0;opacity:0;pointer-events:none;background:
+ radial-gradient(ellipse 68% 55% at 50% 43%,#fffcf1 8%,#fffaedb0 56%,transparent 95%),
+ radial-gradient(ellipse 83% 46% at 10% 96%,#f7c46859,transparent 80%),
+ radial-gradient(ellipse 77% 56% at 100% 2%,#f5bd6452,transparent 77%),
+ linear-gradient(#f8e6c9,#fff6e7 48%,#fbe7cc)}
+.pushIn{position:absolute;inset:0;transform-origin:72% 35%}
+@media(max-aspect-ratio:1/1){.pushIn{transform-origin:50% 27%}}
+.digits,.digits span{position:relative}
+.digits span i{display:inline-block;width:0;height:0;vertical-align:baseline}
+#journey.moving .crossing{mask-image:linear-gradient(90deg,transparent,#000 20%),linear-gradient(transparent,#000 10%);mask-composite:intersect}
+@media(max-aspect-ratio:1/1){#journey.moving .crossing{mask-image:linear-gradient(transparent,#000 7%)}}
+#journey.moving .panorama{will-change:transform,translate;mask-image:linear-gradient(transparent,#000 7%)}
+#cheer{opacity:1;position:relative}
+.digits span{transform-origin:50% 58%}
+#celebrate .salute{top:49%}
+#letter .note .date{overflow:visible}
+#signature.written{color:var(--red);height:1.3em}
+.ink{display:block;overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#cheer .ink{width:min(85vw,79dvh);height:auto;margin:1.8dvh auto 0}
+#signature .ink{width:2.75em;height:1.23em;max-width:100%}
+#cheer:lang(zh-Hans){font-weight:400}
+#cheer .han{display:inline-block}
+#letter[aria-hidden=false] .scrollCue{transition:opacity .35s}
+@media(prefers-reduced-motion:reduce){#letter .ink path{stroke-dashoffset:0!important}}
