@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fdf8f0"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Write a letter · 2027</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="write.css">
+<script defer src="letters.js"></script><script defer src="write.js"></script>
+</head>
+<body class="editor">
+<div class="page">
+<div class="desk">
+<p class="kicker"><img src="icon.svg" alt="" width="26" height="26">1 January 2027</p>
+<h1>Write a letter</h1>
+<form autocomplete="off">
+<div class="row">
+<label>Letter language<select id="language"><option value="en">English</option><option value="zh">中文</option></select></label>
+<label>For<select id="kind"><option value="friend">A friend</option><option value="supervisor">My supervisor</option></select></label>
+</div>
+<p class="example">Film ending · <span id="ending">Ningbo</span></p>
+<label>Name or title <small>(optional)</small><input type="text" id="name" maxlength="50" placeholder="Alex"></label>
+<p id="salutation" class="example"></p>
+<label>Message<textarea id="body" maxlength="1000" rows="5" required></textarea></label>
+<div class="row">
+<label>Closing<input type="text" id="end" maxlength="65" required></label>
+<label>Signature<input type="text" id="sign" maxlength="24" required></label>
+</div>
+<div class="actions"><button class="primary" type="button" id="copy">Copy link</button><a class="quiet" id="preview" href="./" target="_blank" rel="noopener noreferrer">Preview greeting</a></div>
+<label class="url">NFC link<input type="text" id="address" readonly spellcheck="false"></label>
+<p id="result" role="status"></p>
+<p class="help">Write this link to your tag as a URL. Using a preset and changing just the name keeps the link short. Compare the size with the space on your tag.</p>
+<p class="help">Each link includes the letter. Anyone with it can read it. The greeting opens in your chosen language. Keep your link before leaving this page.</p>
+</form>
+</div>
+<aside>
+<div class="preview" aria-label="Letter preview">
+<div class="sample">
+<p class="date" id="previewDate"></p>
+<h2 id="previewDear"></h2>
+<p id="previewBody"></p>
+<p id="previewEnd"></p>
+<p id="previewSign"></p>
+</div>
+</div>
+</aside>
+</div>
+</body></html>
